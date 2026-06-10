@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Visualización interactiva sobre los sesgos de detección del catálogo de exoplanetas de NASA."
+    />
+    <title>Universos detectados · Exoplanetas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Volver al inicio">
+        <span class="brand-orbit"></span>
+        <span>Universos detectados</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#cuando">Cuándo</a>
+        <a href="#como">Cómo</a>
+        <a href="#tierra">¿Otra Tierra?</a>
+        <a href="#conclusiones">Conclusiones</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">NASA EXOPLANET ARCHIVE · 2026</p>
+            <h1>No vemos el universo.<br /><em>Vemos lo que podemos detectar.</em></h1>
+            <p class="hero-lead">
+              Cada técnica encuentra planetas diferentes. Explora cómo los instrumentos
+              condicionan la imagen que hemos construido de otros mundos.
+            </p>
+            <a class="primary-action" href="#cuando">Comenzar la exploración <span>↓</span></a>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="Representación conceptual de órbitas planetarias">
+            <div class="orbit orbit-a"><span></span></div>
+            <div class="orbit orbit-b"><span></span></div>
+            <div class="orbit orbit-c"><span></span></div>
+            <div class="star"></div>
+            <p>Un catálogo de mundos<br />filtrado por nuestra mirada</p>
+          </div>
+        </div>
+
+        <div class="metric-rail reveal" aria-label="Resumen del conjunto de datos">
+          <article>
+            <strong id="metric-planets">6.286</strong>
+            <span>planetas confirmados</span>
+          </article>
+          <article>
+            <strong id="metric-hosts">4.707</strong>
+            <span>sistemas planetarios</span>
+          </article>
+          <article>
+            <strong id="metric-methods">11</strong>
+            <span>métodos de detección</span>
+          </article>
+          <article>
+            <strong>1992–2026</strong>
+            <span>años de descubrimientos</span>
+          </article>
+        </div>
+
+        <aside class="thesis reveal">
+          <span class="thesis-number">01</span>
+          <p>
+            El catálogo no representa todos los planetas que existen, sino aquellos que
+            nuestras técnicas han podido detectar.
+          </p>
+        </aside>
+      </section>
+
+      <section class="chapter chapter-light" id="cuando">
+        <div class="chapter-heading reveal">
+          <p class="eyebrow">01 · CUÁNDO</p>
+          <h2>Los descubrimientos llegan en oleadas, no a un ritmo constante.</h2>
+          <p>
+            Las grandes misiones alteran de golpe el catálogo. La altura muestra cuántos
+            planetas se incorporaron cada año, mientras que el color revela qué técnica dominó.
+          </p>
+        </div>
+
+        <div class="viz-shell reveal">
+          <div class="viz-topline">
+            <div>
+              <span class="viz-kicker">DESCUBRIMIENTOS POR AÑO</span>
+              <h3>De casos aislados a descubrimientos industriales</h3>
+            </div>
+            <p class="interaction-tip">Pasa el cursor sobre las barras o pulsa un año para filtrarlo.</p>
+          </div>
+          <div id="timeline-legend" class="legend" aria-label="Leyenda de métodos"></div>
+          <div class="chart-wrap">
+            <svg
+              id="timeline-chart"
+              class="timeline-chart"
+              viewBox="0 0 1100 500"
+              role="img"
+              aria-label="Descubrimientos de exoplanetas por año y método"
+            ></svg>
+          </div>
+          <div class="annotations">
+            <article>
+              <span>2009</span>
+              <strong>Kepler entra en escena</strong>
+              <p>Una misión diseñada para detectar tránsitos transforma el volumen del catálogo.</p>
+            </article>
+            <article>
+              <span>2016</span>
+              <strong>La gran oleada</strong>
+              <p>La validación conjunta de candidatos de Kepler produce el máximo anual.</p>
+            </article>
+            <article>
+              <span>2018</span>
+              <strong>TESS toma el relevo</strong>
+              <p>El rastreo de estrellas cercanas extiende el dominio del tránsito.</p>
+            </article>
+          </div>
+          <p class="data-note">
+            Nota de lectura: el catálogo se descargó el 12 de mayo de 2026, por lo que la última barra no está completa.
+            representa un año todavía incompleto.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter chapter-dark" id="como">
+        <div class="chapter-heading reveal">
+          <p class="eyebrow">02 · CÓMO</p>
+          <h2>Cada método de detección dibuja su propio universo.</h2>
+          <p>
+            Compara tamaño y duración de la órbita. Las escalas son logarítmicas porque
+            entre los extremos hay millones de veces de diferencia.
+          </p>
+        </div>
+
+        <div class="global-controls reveal" aria-label="Filtros coordinados">
+          <div class="filter-block">
+            <span class="control-label">Método</span>
+            <div id="method-filters" class="method-filters"></div>
+          </div>
+          <div class="filter-block year-filter">
+            <span class="control-label">Intervalo de descubrimiento</span>
+            <div class="range-labels">
+              <output id="year-min-label">1992</output>
+              <span>hasta</span>
+              <output id="year-max-label">2026</output>
+            </div>
+            <div class="dual-range">
+              <input id="year-min" type="range" min="1992" max="2026" value="1992" aria-label="Año inicial" />
+              <input id="year-max" type="range" min="1992" max="2026" value="2026" aria-label="Año final" />
+            </div>
+          </div>
+          <button id="reset-filters" class="quiet-button" type="button">Restablecer filtros</button>
+        </div>
+
+        <div class="scatter-layout reveal">
+          <div class="canvas-panel">
+            <div class="viz-topline compact">
+              <div>
+                <span class="viz-kicker">RADIO × PERIODO ORBITAL</span>
+                <h3 id="scatter-title">6.236 mundos con tamaño conocido</h3>
+              </div>
+              <p class="interaction-tip">Acércate a cada punto para identificarlo.</p>
+            </div>
+            <div class="canvas-wrap">
+              <canvas
+                id="scatter-chart"
+                role="img"
+                aria-label="Diagrama de dispersión de radio y periodo orbital por método"
+              ></canvas>
+              <div id="scatter-tooltip" class="tooltip" hidden></div>
+            </div>
+          </div>
+
+          <aside class="insight-rail">
+            <p class="rail-kicker">LA HUELLA DEL MÉTODO</p>
+            <article>
+              <span class="method-dot transit"></span>
+              <strong>Tránsito</strong>
+              <b>8 días</b>
+              <p>Periodo orbital mediano. Favorece órbitas cortas que repiten su señal.</p>
+            </article>
+            <article>
+              <span class="method-dot radial"></span>
+              <strong>Velocidad radial</strong>
+              <b>298 días</b>
+              <p>Periodo mediano. Detecta con facilidad gigantes que mueven su estrella.</p>
+            </article>
+            <article>
+              <span class="method-dot imaging"></span>
+              <strong>Imagen directa</strong>
+              <b>33.000 días</b>
+              <p>Periodo mediano. Separa mejor planetas grandes y alejados de su estrella.</p>
+            </article>
+            <p class="rail-conclusion">
+              La concentración de puntos no demuestra qué mundos abundan más: demuestra
+              dónde funciona mejor cada técnica.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chapter chapter-earth" id="tierra">
+        <div class="chapter-heading reveal">
+          <p class="eyebrow">03 · ¿OTRA TIERRA?</p>
+          <h2>¿Cuánto tiene que parecerse un planeta a la Tierra para considerarlo similar?</h2>
+          <p>
+            Aquí comparamos tamaño y radiación recibida. Es una aproximación exploratoria:
+            compartir estos rasgos no demuestra habitabilidad.
+          </p>
+        </div>
+
+        <div class="earth-layout reveal">
+          <div class="earth-panel">
+            <div class="viz-topline compact">
+              <div>
+                <span class="viz-kicker">RADIO × RADIACIÓN RECIBIDA</span>
+                <h3><span id="earth-count">28</span> planetas dentro de tu definición</h3>
+              </div>
+              <p class="interaction-tip">El rectángulo luminoso representa los límites elegidos.</p>
+            </div>
+            <div class="canvas-wrap earth-canvas-wrap">
+              <canvas
+                id="earth-chart"
+                role="img"
+                aria-label="Comparación de radio e insolación de exoplanetas"
+              ></canvas>
+              <div id="earth-tooltip" class="tooltip" hidden></div>
+            </div>
+          </div>
+
+          <aside class="earth-controls">
+            <div>
+              <p class="rail-kicker">DEFINE “COMPARABLE”</p>
+              <p class="control-intro">
+                La Tierra equivale a <strong>1 radio</strong> y <strong>1 unidad de radiación</strong>.
+              </p>
+            </div>
+
+            <label>
+              Radio mínimo
+              <output id="radius-min-value">0,8 R⊕</output>
+              <input id="radius-min" type="range" min="0.5" max="1.4" step="0.1" value="0.8" />
+            </label>
+            <label>
+              Radio máximo
+              <output id="radius-max-value">1,5 R⊕</output>
+              <input id="radius-max" type="range" min="1.1" max="3" step="0.1" value="1.5" />
+            </label>
+            <label>
+              Radiación mínima
+              <output id="flux-min-value">0,25 S⊕</output>
+              <input id="flux-min" type="range" min="0.05" max="1" step="0.05" value="0.25" />
+            </label>
+            <label>
+              Radiación máxima
+              <output id="flux-max-value">2 S⊕</output>
+              <input id="flux-max" type="range" min="1" max="5" step="0.25" value="2" />
+            </label>
+
+            <div class="missing-note">
+              <strong>30 % queda fuera del análisis</strong>
+              <p>La radiación recibida no está disponible para todos los planetas del catálogo.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="candidate-strip reveal">
+          <div>
+            <p class="eyebrow">LOS MÁS PRÓXIMOS A TU DEFINICIÓN</p>
+            <p>No son candidatos habitables confirmados: solo los puntos más próximos a la Tierra en este gráfico.</p>
+          </div>
+          <div id="candidate-list" class="candidate-list"></div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-conclusion" id="conclusiones">
+        <div class="chapter-heading reveal">
+          <p class="eyebrow">CONCLUSIONES</p>
+          <h2>El catálogo también cuenta la historia de nuestros instrumentos.</h2>
+        </div>
+
+        <div class="conclusion-grid">
+          <article class="reveal">
+            <span>01</span>
+            <h3>La abundancia visible no es abundancia real.</h3>
+            <p>El tránsito domina el catálogo porque misiones enteras fueron diseñadas para explotarlo.</p>
+          </article>
+          <article class="reveal">
+            <span>02</span>
+            <h3>La técnica condiciona qué planeta aparece.</h3>
+            <p>Órbita, tamaño y distancia dejan firmas diferentes para cada método de detección.</p>
+          </article>
+          <article class="reveal">
+            <span>03</span>
+            <h3>Los huecos también son información.</h3>
+            <p>No todas las propiedades pueden medirse; cada pregunta reduce el universo analizable.</p>
+          </article>
+        </div>
+
+        <blockquote class="final-statement reveal">
+          <p>Evitemos el sesgo de detección. Que podamos detectar un tipo de planeta no significa que sea el más común. </p>
+          <footer>La lectura crítica es parte inseparable de la visualización.</footer>
+        </blockquote>
+
+        <div class="methodology reveal">
+          <div>
+            <p class="eyebrow">DECISIONES VISUALES</p>
+            <h3>Por qué estos gráficos</h3>
+          </div>
+          <p>
+            Las barras apiladas muestran simultáneamente volumen y cambio de método. La dispersión
+            permite observar relaciones y agrupaciones sin reducir los planetas a un promedio. Las
+            escalas logarítmicas hacen comparables rangos extremadamente amplios. Los filtros están
+            coordinados para facilitar la comparación sin ocultar el contexto.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Fuente: NASA Exoplanet Archive · Planetary Systems Composite Data · Descarga del 12/05/2026</p>
+      <p>Proyecto académico de Andrés Menor · Visualización de datos · UOC</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
